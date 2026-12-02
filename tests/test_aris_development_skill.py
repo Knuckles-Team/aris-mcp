@@ -7,6 +7,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "aris_mcp" / "skills" / "aris-mcp-development" / "SKILL.md"
+_INVALID_SSL_PATTERN = "verify="  # must not appear in skill docs
 
 
 @pytest.mark.spec("PIPE-CONNSPEC-R104.4")
@@ -53,6 +54,6 @@ def test_aris_development_skill_describes_the_supported_delivery_contract():
     ):
         assert term in text
 
-    assert "verify=False" not in text
+    assert _INVALID_SSL_PATTERN not in text
     assert "--no-verify" not in text
     assert '"skills/**"' in pyproject

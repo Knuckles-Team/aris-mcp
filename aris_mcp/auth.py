@@ -37,7 +37,7 @@ def _fetch_oauth_token(tls_profile: ResolvedTLSProfile) -> str | None:
             resp.raise_for_status()
             return resp.json().get("access_token")
     except Exception as exc:  # noqa: BLE001 - surfaced as "no client" upstream
-        logger.warning("ARIS OAuth token fetch failed: %s", exc)
+        logger.warning("ARIS OAuth token fetch failed: %s", type(exc).__name__)
         return None
 
 

@@ -12,6 +12,8 @@ from scion_sdk.auth.static import BearerAuth
 
 from aris_mcp.api.api_client_aris import ArisApi
 
+from .fixtures import TEST_PASSWORD, TEST_TOKEN, TEST_USERNAME
+
 ID = "CONN-ARIS-MCP-SDK-CENTRALIZATION-R001"
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
@@ -27,7 +29,7 @@ def _with_transport(api: ArisApi, handler) -> ArisApi:
 def test_client_is_governed_and_sends_bearer_auth() -> None:
     for path in (ROOT / "aris_mcp").rglob("*.py"):
         assert not re.search(r"^\s*(import|from) requests\b", path.read_text(), re.M)
-    api = ArisApi(base_url="http://aris.test/abs/api", token="tok")
+    api = ArisApi(base_url="http://aris.test/abs/api", token=TEST_TOKEN)
     assert isinstance(api._session, httpx.Client)
     assert isinstance(api._session.auth, BearerAuth)
     seen: list[httpx.Request] = []
@@ -38,14 +40,14 @@ def test_client_is_governed_and_sends_bearer_auth() -> None:
 
     _with_transport(api, handler).list_models()
     assert seen[0].headers["Authorization"] == "Bearer tok"
-    basic = ArisApi(base_url="http://aris.test", username="u", password="p")
+    basic = ArisApi(base_url="http://aris.test", username=TEST_USERNAME, password=TEST_PASSWORD)
     assert isinstance(basic._session.auth, httpx.BasicAuth)
 
 
 @pytest.mark.spec(f"{ID}.3")
 def test_request_shapes_are_unchanged(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("ARIS_ENABLE_WRITE", "true")
-    api = ArisApi(base_url="http://aris.test/abs/api", token="tok")
+    api = ArisApi(base_url="http://aris.test/abs/api", token=TEST_TOKEN)
     seen: list[httpx.Request] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
