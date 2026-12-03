@@ -15,9 +15,10 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
-from scion_sdk.ingest import KnowledgeIngest
+from scion_sdk.ingest import AcceptedContract, KnowledgeIngest
 
 from aris_mcp.kg_ingest import (
+    CONTRACT,
     ingest_entities,
     ingest_model_graph,
     ingest_models,
@@ -29,6 +30,9 @@ pytestmark = pytest.mark.asyncio
 class _FakeTransport:
     def __init__(self) -> None:
         self.requests: list[Any] = []
+
+    async def accepted_contract(self, _connector: str) -> AcceptedContract:
+        return AcceptedContract(CONTRACT.digest)
 
     async def source_status(self, connector: str, stream: str) -> Any:
         return SimpleNamespace(
@@ -119,10 +123,21 @@ async def test_ingest_model_graph_classifies_epc_and_links_flow(ingest):
     assert res["nodes"] == 6
     records = {r.record_id: r for r in transport.requests[0].records}
     # no TypeNum: the type-name hints are the fallback
-    assert records["aris:object:O1"].mapping_reference.endswith("/EpcStartEvent")
-    assert records["aris:object:O2"].mapping_reference.endswith("/EpcAutomatedFunction")
-    assert records["aris:object:O3"].mapping_reference.endswith("/EpcXorOperator")
-    assert records["aris:connection:C1"].mapping_reference.endswith("/EpcConnection")
+    assert (
+        records["aris:object:O1"].mapping_reference == "contract:aris-mcp#EpcStartEvent"
+    )
+    assert (
+        records["aris:object:O2"].mapping_reference
+        == "contract:aris-mcp#EpcAutomatedFunction"
+    )
+    assert (
+        records["aris:object:O3"].mapping_reference
+        == "contract:aris-mcp#EpcXorOperator"
+    )
+    assert (
+        records["aris:connection:C1"].mapping_reference
+        == "contract:aris-mcp#EpcConnection"
+    )
     assert "aris:connection:M1:O2:O3:cxn" in records
     rel_refs = [r.relation_reference for r in transport.requests[0].relationships]
     assert any(ref.endswith("/hasObject") for ref in rel_refs)
@@ -180,7 +195,7 @@ async def test_ingest_types_nodes_by_typenum_and_symbol(ingest):
         bundle.model, bundle.objects, bundle.connections, ingest=service
     )
     by_name = {
-        r.payload.get("name"): r.mapping_reference.rsplit("/", 1)[-1]
+        r.payload.get("name"): r.mapping_reference.rsplit("#", 1)[-1]
         for r in transport.requests[0].records
     }
     assert by_name["Invoice approval"] == "EpcModel"
@@ -195,7 +210,7 @@ async def test_ingest_types_nodes_by_typenum_and_symbol(ingest):
     assert by_name["approval-level"] == "EpcBusinessRule"
     assert by_name["Invoice"] == "EpcDocument"
     kinds = {
-        r.mapping_reference.rsplit("/", 1)[-1] for r in transport.requests[0].records
+        r.mapping_reference.rsplit("#", 1)[-1] for r in transport.requests[0].records
     }
     assert {"EpcXorOperator", "EpcAndOperator", "EpcConnection"} <= kinds
     connections = [

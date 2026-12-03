@@ -18,7 +18,6 @@ from typing import Any
 
 from scion_sdk.ingest import (
     ChangeSet,
-    IngestBinding,
     IngestError,
     IngestUnavailableError,
     KnowledgeIngest,
@@ -26,13 +25,13 @@ from scion_sdk.ingest import (
     current_ingest,
 )
 
+from aris_mcp.kg_ingest import CONTRACT
+
 logger = logging.getLogger("aris_mcp.kg_media")
 
 _SOURCE = "aris-mcp"
 
-_BLOB_BINDING = IngestBinding(
-    connector="aris-mcp", stream="aris", media_type="ModelExport"
-)
+_BLOB_BINDING = CONTRACT.bind("aris-mcp", "aris", media_type="ModelExport")
 
 # Common ARIS export MIME types → the coarse media_type bucket carried on the asset.
 _XML_MIMES = ("application/xml", "text/xml", "application/bpmn+xml")

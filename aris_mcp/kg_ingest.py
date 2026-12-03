@@ -18,13 +18,15 @@ path is the shared ``scion_sdk.ingest`` facade.
 
 from __future__ import annotations
 
+import hashlib
 import logging
+from pathlib import Path
 from typing import Any
 
 from scion_sdk.ingest import (
     ChangeSet,
+    ContractSource,
     Entity,
-    IngestBinding,
     IngestError,
     IngestUnavailableError,
     KnowledgeIngest,
@@ -34,10 +36,18 @@ from scion_sdk.ingest import (
 
 logger = logging.getLogger("aris_mcp.kg")
 
+#: The local declaration the engine must have accepted: the connector's mappings.
+_DECLARATION = Path(__file__).parent / "ontology" / "mappings" / "source.yaml"
+
+#: The contract every binding of this connector runs under; its digest is the
+#: SHA-256 of the shipped mapping declaration, so a changed declaration is
+#: refused (``contract_not_accepted``) until the engine accepts the new one.
+CONTRACT = ContractSource(digest=hashlib.sha256(_DECLARATION.read_bytes()).hexdigest())
+
 _SOURCE = "aris-mcp"
 _DOMAIN = "aris"
 
-_BINDING = IngestBinding(connector="aris-mcp", stream=_DOMAIN)
+_BINDING = CONTRACT.bind("aris-mcp", _DOMAIN)
 
 # ARIS records return under several key spellings depending on tenant/portal. These
 # alias tuples make the mapper resilient across ARIS Connect ABS vs. the public API.
