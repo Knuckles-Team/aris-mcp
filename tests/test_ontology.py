@@ -22,6 +22,7 @@ CLASSES = parse_classes(TTL)
 CORE_OWNED = ("EpcFunction", "EpcRuleOperator", "ProcessEventType", "flowsTo")
 
 
+@pytest.mark.spec("CONN-ARIS-MCP-CONNECTOR-CONTENT-R003")
 @pytest.mark.spec(ID)
 def test_every_class_reaches_a_core_class():
     for name in CLASSES:

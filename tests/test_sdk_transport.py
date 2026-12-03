@@ -12,7 +12,6 @@ from scion_sdk.auth.static import BearerAuth
 
 from aris_mcp.api.api_client_aris import ArisApi
 
-ID = "CONN-ARIS-MCP-SDK-CENTRALIZATION-R001"
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
@@ -23,7 +22,8 @@ def _with_transport(api: ArisApi, handler) -> ArisApi:
     return api
 
 
-@pytest.mark.spec(f"{ID}.1")
+@pytest.mark.spec("CONN-ARIS-MCP-SDK-CENTRALIZATION-R001")
+@pytest.mark.spec("CONN-ARIS-MCP-SDK-CENTRALIZATION-R001.1")
 def test_client_is_governed_and_sends_bearer_auth() -> None:
     for path in (ROOT / "aris_mcp").rglob("*.py"):
         assert not re.search(r"^\s*(import|from) requests\b", path.read_text(), re.M)
@@ -42,7 +42,7 @@ def test_client_is_governed_and_sends_bearer_auth() -> None:
     assert isinstance(basic._session.auth, httpx.BasicAuth)
 
 
-@pytest.mark.spec(f"{ID}.3")
+@pytest.mark.spec("CONN-ARIS-MCP-SDK-CENTRALIZATION-R001.3")
 def test_request_shapes_are_unchanged(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("ARIS_ENABLE_WRITE", "true")
     api = ArisApi(base_url="http://aris.test/abs/api", token="tok")
@@ -63,7 +63,7 @@ def test_request_shapes_are_unchanged(monkeypatch: pytest.MonkeyPatch) -> None:
         api.list_models()
 
 
-@pytest.mark.spec(f"{ID}.4")
+@pytest.mark.spec("CONN-ARIS-MCP-SDK-CENTRALIZATION-R001.4")
 def test_dependencies_come_from_the_sdk() -> None:
     text = (ROOT / "pyproject.toml").read_text()
     assert not re.search(r'"requests\s*[>=<~!]', text)
