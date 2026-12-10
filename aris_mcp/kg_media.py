@@ -86,7 +86,7 @@ async def ingest_model_export(
     try:
         service = ingest or current_ingest()
         receipt = await service.submit(_BLOB_BINDING, change_set)
-    except (IngestUnavailableError, IngestError) as e:  # noqa: BLE001 — best-effort
+    except (IngestUnavailableError, IngestError) as e:  # best-effort
         logger.warning("KG media ingest: submit failed: %s", e)
         return None
 

@@ -11,7 +11,7 @@ extend core classes; nothing here imports the core ontology.
 from __future__ import annotations
 
 import hashlib
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
 
 CONTRACT_NS = "https://knuckles-team.github.io/ontology/surface-contract#"
@@ -176,6 +176,16 @@ def _role(out: _Turtle, role: BusinessRole) -> None:
     out.node(out.iri("role", role.name), "sc:BusinessRole", pairs)
 
 
+def _mapping(value: object) -> dict[str, object]:
+    """A nested contract value as a mapping; anything else reads as empty."""
+    return value if isinstance(value, dict) else {}
+
+
+def _sequence(value: object) -> Sequence[object]:
+    """A nested contract value as a sequence; anything else reads as empty."""
+    return value if isinstance(value, (list, tuple)) else ()
+
+
 def render_surface_turtle(
     connector: str,
     contracts: Iterable[ToolUseContract],
@@ -212,16 +222,16 @@ def render_surface_turtle(
             )
         pairs += [
             ("sc:usesSkill", out.iri("skill", str(s)))
-            for s in agent.get("skills", ())  # type: ignore[union-attr]
+            for s in _sequence(agent.get("skills"))
         ]
-        data = agent.get("data") or {}
+        data = _mapping(agent.get("data"))
         pairs += [
             ("sc:readsLocation", out.iri("location", str(n)))
-            for n in data.get("reads", ())  # type: ignore[union-attr]
+            for n in _sequence(data.get("reads"))
         ]
         pairs += [
             ("sc:writesLocation", out.iri("location", str(n)))
-            for n in data.get("writes", ())  # type: ignore[union-attr]
+            for n in _sequence(data.get("writes"))
         ]
         out.node(out.iri("prompt", name), "kg:Prompt", pairs)
     return "".join(out.lines)

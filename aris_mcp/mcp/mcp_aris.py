@@ -71,7 +71,7 @@ def _call(fn: Any, *args: Any) -> Any:
         raise
     except PermissionError as exc:
         raise write_disabled() from exc
-    except Exception as exc:  # noqa: BLE001 - surfaced as a typed refusal
+    except Exception as exc:  # surfaced as a typed refusal
         raise ArisRefusal(
             "ARIS_API_ERROR",
             f"The ARIS repository call failed: {exc}",
