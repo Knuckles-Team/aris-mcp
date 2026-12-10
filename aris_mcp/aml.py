@@ -16,7 +16,7 @@ writer produces AML the reader reads back to the same records.
 
 from __future__ import annotations
 
-import xml.etree.ElementTree as ET  # noqa: S405 - only used to build, never to parse
+import xml.etree.ElementTree as ET  # only used to build, never to parse
 from dataclasses import dataclass, field
 from typing import Any
 

@@ -15,7 +15,7 @@ from aris_mcp.aml import read_aml
 from aris_mcp.canonical import epc_to_canonical
 
 sys.path.insert(0, str(Path(__file__).parent))
-from bpmn_reference import bpmn_to_canonical  # noqa: E402
+from bpmn_reference import bpmn_to_canonical
 
 FIXTURES = Path(__file__).parent / "fixtures"
 

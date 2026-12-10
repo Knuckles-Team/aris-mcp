@@ -8,7 +8,6 @@ called by a contract step and named by a link. Served as
 check can read the declarations without importing the module.
 """
 
-# ruff: noqa: E501
 from __future__ import annotations
 
 from aris_mcp._surface import (

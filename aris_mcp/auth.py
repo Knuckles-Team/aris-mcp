@@ -36,7 +36,7 @@ def _fetch_oauth_token(tls_profile: ResolvedTLSProfile) -> str | None:
             )
             resp.raise_for_status()
             return resp.json().get("access_token")
-    except Exception as exc:  # noqa: BLE001 - surfaced as "no client" upstream
+    except Exception as exc:  # surfaced as "no client" upstream
         logger.warning("ARIS OAuth token fetch failed: %s", exc)
         return None
 
@@ -89,7 +89,7 @@ def get_client() -> ArisApi:
     if raw_paths:
         try:
             paths = json.loads(raw_paths)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             logger.warning("ignoring invalid ARIS_PATHS_JSON: %s", exc)
 
     return ArisApi(
