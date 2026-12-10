@@ -1,5 +1,7 @@
 # CONN-ARIS-MCP — Process source, AML and the canonical workflow
 
+Part: conn.business.aris-mcp — aris-mcp
+
 **Owner:** this repository.
 
 See [`requirements.md`](requirements.md) for the definition of every requirement ID this spec owns.
