@@ -9,6 +9,8 @@ from scion_sdk.auth.static import BearerAuth
 
 from aris_mcp.api.api_client_aris import ArisApi
 
+from .fixtures import TEST_TOKEN
+
 
 class _FakeResponse:
     def __init__(self, payload: Any, status: int = 200):
@@ -37,7 +39,7 @@ class _RecordingSession:
 
 @pytest.fixture
 def client(monkeypatch) -> ArisApi:
-    api = ArisApi(base_url="http://aris.test/abs/api", token="tok")
+    api = ArisApi(base_url="http://aris.test/abs/api", token=TEST_TOKEN)
     session = _RecordingSession()
     monkeypatch.setattr(api, "_session", session)
     return api
@@ -70,7 +72,7 @@ def test_set_model_attributes_puts_attributes(client: ArisApi, monkeypatch):
 def test_path_overrides_apply():
     api = ArisApi(
         base_url="http://aris.test",
-        token="t",
+        token=TEST_TOKEN,
         paths={"models": "v2/repository/models"},
     )
     assert api.paths["models"] == "v2/repository/models"
@@ -79,5 +81,5 @@ def test_path_overrides_apply():
 
 
 def test_token_sets_bearer_header():
-    api = ArisApi(base_url="http://aris.test", token="abc")
+    api = ArisApi(base_url="http://aris.test", token=TEST_TOKEN)
     assert isinstance(api._session.auth, BearerAuth)

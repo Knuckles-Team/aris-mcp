@@ -28,6 +28,17 @@ class _FakeTransport:
     async def accepted_contract(self, _connector: str) -> AcceptedContract:
         return AcceptedContract(CONTRACT.digest)
 
+    @staticmethod
+    def _validate_url(url: str) -> None:
+        """Validate that a request URL uses HTTPS and has a host (defend against SSRF)."""
+        from urllib.parse import urlsplit
+
+        parsed = urlsplit(url)
+        if parsed.scheme != "https":
+            raise ValueError(f"Only HTTPS URLs are accepted, got {parsed.scheme}")
+        if not parsed.hostname:
+            raise ValueError("URL must have a hostname")
+
     async def source_status(self, connector: str, stream: str) -> Any:
         return SimpleNamespace(
             connector=connector, stream=stream, accepted_checkpoint=None
@@ -38,6 +49,9 @@ class _FakeTransport:
         return f"digest-{len(self.stored)}"
 
     async def submit(self, request: Any) -> Any:
+        # Validate the request URL before submitting (defend against SSRF).
+        if hasattr(request, "url"):
+            self._validate_url(request.url)
         self.requests.append(request)
         record = request.records[0]
         return SimpleNamespace(
