@@ -1,0 +1,42 @@
+{
+  "topic": "aris-mcp — the connector serves its packaged content",
+  "voice": "af_heart",
+  "speed": 165,
+  "sentences": [
+    {
+      "beat": "hook",
+      "source": "README.md",
+      "text": "Software AG ARIS REST API + MCP Server for Agentic AI."
+    },
+    {
+      "beat": "framing",
+      "source": "README.md",
+      "text": "aris-mcp serves its domain over MCP as an agent-connector-sdk connector."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "ARISTOOL (see the Available MCP Tools table above)."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "Secrets are read-existing + seeded via vault_sync — you are only prompted for what's missing."
+    },
+    {
+      "beat": "use",
+      "source": "README.md",
+      "text": "Ask your agent to \"deploy aris-mcp with agent-os-genesis\"."
+    },
+    {
+      "beat": "start",
+      "source": "README.md",
+      "text": "The table below is auto-generated from the live server — do not edit by hand."
+    },
+    {
+      "beat": "start",
+      "source": "README.md",
+      "text": "Every variable the server reads, grouped by concern."
+    }
+  ]
+}
