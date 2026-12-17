@@ -10,6 +10,7 @@ Governing spec: [spec.md](spec.md).
 | T-005 | `CONN-ARIS-MCP-CONNECTOR-CONTENT-R005` | `tests/test_surface_contracts.py::test_prompts_are_complete_agent_definitions` | Prompts are complete agent definitions. |
 | T-006 | `CONN-ARIS-MCP-CONNECTOR-CONTENT-R006` | `tests/test_surface_contracts.py::test_every_tool_is_called_by_a_contract_and_named_by_a_link` | Tool-use contracts, links, data locations and roles. |
 | T-007 | `CONN-ARIS-MCP-CONNECTOR-CONTENT-R007` | `tests/test_ontology_extends_core.py::test_attachment_roots_under_the_core_domain_entity` | The packaged Turtle roots the attached-object class under the core domain entity. |
+| T-008 | `CONN-ARIS-MCP-CONNECTOR-CONTENT-R009` | `tests/test_connector_declaration.py::test_the_declaration_names_only_what_the_connector_serves` | Test: every named tool and parameter is served. |
 
 ## Rows awaiting bound tests
 - `CONN-ARIS-MCP-CONNECTOR-CONTENT-R002`: proof `tests/test_access_contracts.py::test_competency_contracts_certified`; the test carries the row's `spec` marker when it lands.
@@ -23,3 +24,4 @@ Governing spec: [spec.md](spec.md).
 | Row | Invalid input | Missing dependency | Concurrency or race | Partial failure | Retry and idempotency | Timeout or limit | Authz boundary | Upgrade, migration, rollback |
 |---|---|---|---|---|---|---|---|---|
 | `CONN-ARIS-MCP-CONNECTOR-CONTENT-R008` | `CONN-ARIS-MCP-CONNECTOR-CONTENT-R008` (a malformed aggregator re-export refuses at the reader, naming the module and the line). | `CONN-ARIS-MCP-CONNECTOR-CONTENT-R008` (the reader follows the aggregator's in-package imports; without the reachable modules it reads nothing rather than a partial surface). | n/a: the audit reads the package offline and holds no shared state. | n/a: the audit reads every reachable module in one run and reports all gaps at once. | n/a: the read is deterministic over the package content. | n/a: the read sets no limit and walks the package only. | n/a: the audit reads the package and holds no credentials. | n/a: the re-export is a module shape inside the package; a rollback restores the single-module declaration file. |
+| `CONN-ARIS-MCP-CONNECTOR-CONTENT-R009` | n/a: the declaration is authored code | n/a: it needs only the SDK | n/a: read once at start | n/a: built whole | n/a: deterministic | n/a: bounded | n/a: it gates certification only | n/a: older SDKs never import the module |
