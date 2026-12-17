@@ -14,3 +14,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T008 [US1] CONN-ARIS-MCP-CONNECTOR-CONTENT-R008 Serve the surface through the package aggregator: keep the declaration module as the re-export, keep the served surface byte-identical and bind the differential test.
 - [ ] T009 [US1] CONN-ARIS-MCP-CONNECTOR-CONTENT-R009 Process modeler agent.
 - [ ] T010 [US1] CONN-ARIS-MCP-CONNECTOR-CONTENT-R010 ARIS process operator agent.
+- [ ] T011 [US1] CONN-ARIS-MCP-CONNECTOR-CONTENT-R011 Every prompt states what it changes and waits for approval on each destructive tool it names.
