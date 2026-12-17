@@ -328,3 +328,10 @@ ROLES = (
         description="Turns business procedures into EPC models and converts between EPC, the canonical workflow and BPMN.",
     ),
 )
+
+EFFECTS = {
+    "aris_import_aml": "write",
+    "aris_ingest_model_export": "write",
+    "aris_ingest_model_graph": "write",
+    "aris_ingest_model_inventory": "write",
+}
