@@ -58,6 +58,7 @@ An agent that reads or converts ARIS EPC models finds the EPC classes, their can
 - **FR-007**: The packaged ontology roots every class in the core ontology (`CONN-ARIS-MCP-CONNECTOR-CONTENT-R007`).
 - **FR-008**: Process modeler agent. Rows: `CONN-ARIS-MCP-CONNECTOR-CONTENT-R009`.
 - **FR-009**: ARIS process operator agent. Rows: `CONN-ARIS-MCP-CONNECTOR-CONTENT-R010`.
+- **FR-010**: Every prompt states what it changes and waits for approval on each destructive tool it names. Rows: `CONN-ARIS-MCP-CONNECTOR-CONTENT-R011`.
 
 ## Success Criteria
 
@@ -70,6 +71,7 @@ An agent that reads or converts ARIS EPC models finds the EPC classes, their can
 - **SC-002**: Declare access contracts for the competency reads of aris-mcp. Rows: `CONN-ARIS-MCP-CONNECTOR-CONTENT-R002`.
 - **SC-007**: The prompt `aris-process-modeler` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-ARIS-MCP-CONNECTOR-CONTENT-R009`.
 - **SC-008**: The prompt `aris-process-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-ARIS-MCP-CONNECTOR-CONTENT-R010`.
+- **SC-009**: Every prompt states what it changes and waits for approval on each destructive tool it names. Rows: `CONN-ARIS-MCP-CONNECTOR-CONTENT-R011`.
 
 ## Assumptions
 
@@ -89,3 +91,4 @@ An agent that reads or converts ARIS EPC models finds the EPC classes, their can
 | FR-007 | `CONN-ARIS-MCP-CONNECTOR-CONTENT-R007` | plan.md Production caller chain | T-007 | tests/test_ontology_extends_core.py::test_attachment_roots_under_the_core_domain_entity |
 | FR-008 | `CONN-ARIS-MCP-CONNECTOR-CONTENT-R009` | [plan.md](plan.md) | T-008 | [test-spec.md](test-spec.md) |
 | FR-009 | `CONN-ARIS-MCP-CONNECTOR-CONTENT-R010` | [plan.md](plan.md) | T-009 | [test-spec.md](test-spec.md) |
+| FR-010 | `CONN-ARIS-MCP-CONNECTOR-CONTENT-R011` | plan.md Production caller chain | T-010 | tests/test_prompt_approval.py::test_every_prompt_waits_for_approval_on_the_destructive_tools_it_names |

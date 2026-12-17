@@ -40,7 +40,9 @@ READ = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=
 CONVERT = ToolAnnotations(
     readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False
 )
-WRITE = ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=True)
+#: A write to the live ARIS tenant changes a business system other people use, so it
+#: is declared destructive: the caller's approval rules apply before the call runs.
+WRITE = ToolAnnotations(readOnlyHint=False, destructiveHint=True, idempotentHint=True)
 INGEST = ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=True)
 
 ModelId = Annotated[str, Field(description="Model GUID (or AML Model.ID).")]

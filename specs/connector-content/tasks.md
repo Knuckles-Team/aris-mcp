@@ -15,3 +15,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T009 [US1] CONN-ARIS-MCP-CONNECTOR-CONTENT-R009 Process modeler agent.
 - [ ] T010 [US1] CONN-ARIS-MCP-CONNECTOR-CONTENT-R010 ARIS process operator agent.
 - [ ] T011 [US1] CONN-ARIS-MCP-CONNECTOR-CONTENT-R011 The connector declares what it provides to the core.
+- [ ] T012 [US1] CONN-ARIS-MCP-CONNECTOR-CONTENT-R012 Every prompt states what it changes and waits for approval on each destructive tool it names.
