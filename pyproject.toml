@@ -57,7 +57,7 @@ where = [ ".",]
 
 [tool.uv]
 override-dependencies = [
-    "fastmcp-slim[client,server]>=4.1.8,<4.2",
+    "fastmcp-slim[client,server]>=4.2.0,<4.3",
 ]
 
 [tool.pipelines_hooks.ste]
