@@ -56,6 +56,8 @@ An agent that reads or converts ARIS EPC models finds the EPC classes, their can
 - **FR-001**: Default content. Rows: `CONN-ARIS-MCP-CONNECTOR-CONTENT-R001`.
 - **FR-002**: Declare access contracts for the competency reads of aris-mcp. Rows: `CONN-ARIS-MCP-CONNECTOR-CONTENT-R002`.
 - **FR-007**: The packaged ontology roots every class in the core ontology (`CONN-ARIS-MCP-CONNECTOR-CONTENT-R007`).
+- **FR-008**: Process modeler agent. Rows: `CONN-ARIS-MCP-CONNECTOR-CONTENT-R009`.
+- **FR-009**: ARIS process operator agent. Rows: `CONN-ARIS-MCP-CONNECTOR-CONTENT-R010`.
 
 ## Success Criteria
 
@@ -66,6 +68,8 @@ An agent that reads or converts ARIS EPC models finds the EPC classes, their can
 
 - **SC-001**: `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. Planned test: `tests/test_default_content_surfaces.py::test_default_content_lists_skill_and_ontology_resources_and_prompts`. Rows: `CONN-ARIS-MCP-CONNECTOR-CONTENT-R001`.
 - **SC-002**: Declare access contracts for the competency reads of aris-mcp. Rows: `CONN-ARIS-MCP-CONNECTOR-CONTENT-R002`.
+- **SC-007**: The prompt `aris-process-modeler` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-ARIS-MCP-CONNECTOR-CONTENT-R009`.
+- **SC-008**: The prompt `aris-process-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-ARIS-MCP-CONNECTOR-CONTENT-R010`.
 
 ## Assumptions
 
@@ -83,3 +87,5 @@ An agent that reads or converts ARIS EPC models finds the EPC classes, their can
 | FR-005 | `CONN-ARIS-MCP-CONNECTOR-CONTENT-R005` | [plan.md](plan.md) | T-005 | [test-spec.md](test-spec.md) |
 | FR-006 | `CONN-ARIS-MCP-CONNECTOR-CONTENT-R006` | [plan.md](plan.md) | T-006 | [test-spec.md](test-spec.md) |
 | FR-007 | `CONN-ARIS-MCP-CONNECTOR-CONTENT-R007` | plan.md Production caller chain | T-007 | tests/test_ontology_extends_core.py::test_attachment_roots_under_the_core_domain_entity |
+| FR-008 | `CONN-ARIS-MCP-CONNECTOR-CONTENT-R009` | [plan.md](plan.md) | T-008 | [test-spec.md](test-spec.md) |
+| FR-009 | `CONN-ARIS-MCP-CONNECTOR-CONTENT-R010` | [plan.md](plan.md) | T-009 | [test-spec.md](test-spec.md) |

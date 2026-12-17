@@ -72,6 +72,8 @@ The repository pre-commit hooks apply: `ruff-format`, `connector-standard`, `sec
 4. `CONN-ARIS-MCP-CONNECTOR-CONTENT-R004`: the SDK content registrar serves `aris_mcp/skills/*/SKILL.md` as `skill://` resources.
 5. `CONN-ARIS-MCP-CONNECTOR-CONTENT-R005`: the SDK content registrar serves `aris_mcp/prompts/*.json` as prompts; `mcp_aris.contracts_turtle` reads each prompt's `agent` object.
 6. `CONN-ARIS-MCP-CONNECTOR-CONTENT-R006`: `register_aris_tools` registers `ontology://aris-mcp/contracts.ttl` -> `contracts_turtle()` -> `_surface.render_surface_turtle` over `connector_contracts.CONTRACTS`, `LINKS`, `LOCATIONS`, `ROLES`.
+7. `CONN-ARIS-MCP-CONNECTOR-CONTENT-R009`: MCP `prompts/list` -> `aris_mcp/prompts/aris-process-modeler.json` served by the SDK from the package.
+8. `CONN-ARIS-MCP-CONNECTOR-CONTENT-R010`: MCP `prompts/list` -> `aris_mcp/prompts/aris-process-operator.json` served by the SDK from the package.
 
 ## Cross-repo seams
 
