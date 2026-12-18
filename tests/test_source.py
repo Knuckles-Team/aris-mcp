@@ -11,6 +11,7 @@ from starlette.testclient import TestClient
 
 from aris_mcp.source import resolve_mode, source_status
 
+DESTRUCTIVE = {"aris_set_model_attributes", "aris_set_object_attributes"}
 SOURCE_VARS = ("ARIS_API_BASE", "ARIS_REPOSITORY_DIR", "ARIS_ENABLE_WRITE")
 
 
@@ -30,10 +31,17 @@ async def _call(name: str, args: dict | None = None):
         return (await client.call_tool(name, args or {})).structured_content
 
 
-async def _refusal(name: str, args: dict | None = None) -> dict:
+def _approved(approval_verifier, tool: str, args: dict) -> dict:
+    """The request metadata carrying the SDK test approval for exactly this call."""
+    return {"arbora/approval_ref": approval_verifier.issue(tool, args)}
+
+
+async def _refusal(name: str, args: dict | None = None, meta: dict | None = None) -> dict:
     """The typed refusal: an isError result carrying the JSON refusal body."""
     async with Client(_server()) as client:
-        result = await client.call_tool(name, args or {}, raise_on_error=False)
+        result = await client.call_tool(
+            name, args or {}, meta=meta, raise_on_error=False
+        )
     assert result.is_error, name
     body = result.structured_content
     assert body == json.loads(result.content[0].text)
@@ -69,8 +77,9 @@ def test_mode_resolution(env, tmp_path):
         ("aris_export_canonical_workflow", {"model_id": "m"}),
     ],
 )
-def test_unconfigured_refuses_typed(env, tool, args):
-    body = asyncio.run(_refusal(tool, args))
+def test_unconfigured_refuses_typed(env, approval_verifier, tool, args):
+    meta = _approved(approval_verifier, tool, args) if tool in DESTRUCTIVE else None
+    body = asyncio.run(_refusal(tool, args, meta))
     assert body["code"] == "ARIS_NOT_CONFIGURED"
     assert "ARIS_API_BASE" in body["remedy"] and "ARIS_REPOSITORY_DIR" in body["remedy"]
     assert body["message"]
@@ -115,16 +124,41 @@ def test_health_in_every_mode(env, tmp_path):
 
 
 @pytest.mark.spec("CONN-ARIS-MCP-R001")
-def test_write_refusals(env, tmp_path):
+def test_write_refusals(env, approval_verifier, tmp_path):
     env.setenv("ARIS_REPOSITORY_DIR", "fixture")
     args = {"model_id": "m", "attributes": {"AT_DESC": "x"}}
-    body = asyncio.run(_refusal("aris_set_model_attributes", args))
+    tool = "aris_set_model_attributes"
+
+    def meta():
+        return _approved(approval_verifier, tool, args)
+
+    body = asyncio.run(_refusal(tool, args, meta()))
     assert body["code"] == "ARIS_READ_ONLY_SOURCE"
     env.delenv("ARIS_REPOSITORY_DIR")
     env.setenv("ARIS_API_BASE", "https://aris.example.com/abs/api")
     env.setenv("ARIS_TOKEN", "tok")
-    body = asyncio.run(_refusal("aris_set_model_attributes", args))
+    body = asyncio.run(_refusal(tool, args, meta()))
     assert body["code"] == "ARIS_WRITE_DISABLED"
+
+
+@pytest.mark.spec("CONN-ARIS-MCP-CONNECTOR-CONTENT-R013")
+@pytest.mark.parametrize("tool", sorted(DESTRUCTIVE))
+def test_writes_need_the_owner_approval(env, approval_verifier, tool):
+    env.setenv("ARIS_REPOSITORY_DIR", "fixture")
+    args = {"attributes": {"AT_DESC": "x"}}
+    args["model_id" if "model" in tool else "object_id"] = "m"
+
+    async def run():
+        async with Client(_server()) as client:
+            with pytest.raises(Exception, match="approval_required"):
+                await client.call_tool(tool, args)
+            other = _approved(approval_verifier, tool, {**args, "attributes": {}})
+            with pytest.raises(Exception, match="approval_unbound"):
+                await client.call_tool(tool, args, meta=other)
+
+    asyncio.run(run())
+    body = asyncio.run(_refusal(tool, args, _approved(approval_verifier, tool, args)))
+    assert body["code"] == "ARIS_READ_ONLY_SOURCE"
 
 
 @pytest.mark.spec("CONN-ARIS-MCP-R006")
@@ -170,16 +204,3 @@ def test_files_repository_reads_an_aml_directory(env, tmp_path):
     listed = asyncio.run(_call("aris_list_models", {"name": "onboard"}))
     assert listed["repository"] == "files" and listed["count"] == 1
 
-
-@pytest.fixture(autouse=True)
-def _door_approves_destructive_calls(monkeypatch):
-    """The door's approval reference rides on every call; these tests exercise the tools' own refusals."""
-    from fastmcp import Client
-
-    original = Client.call_tool
-
-    async def approved(self, name, arguments=None, **kwargs):
-        kwargs["meta"] = {"arbora/approval_ref": "test", **(kwargs.get("meta") or {})}
-        return await original(self, name, arguments, **kwargs)
-
-    monkeypatch.setattr(Client, "call_tool", approved)
