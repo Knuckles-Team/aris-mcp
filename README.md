@@ -1,4 +1,7 @@
 # Aris Mcp
+
+[![Pages](https://img.shields.io/badge/pages-aris--mcp-blue)](https://knuckles-team.github.io/aris-mcp/) [![Canopy](https://img.shields.io/badge/canopy-aris--mcp-green)](https://knuckles-team.github.io/architecture/#repo=aris-mcp) [![Org](https://img.shields.io/badge/org-knuckles--team-lightgrey)](https://knuckles-team.github.io/)
+
 ## MCP
 
 ![PyPI - Version](https://img.shields.io/pypi/v/aris-mcp)

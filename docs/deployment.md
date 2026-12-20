@@ -192,7 +192,7 @@ services:
 
 ## Behind a Caddy reverse proxy
 
-Expose the HTTP server on a hostname with automatic TLS. Add to the operator's `Caddyfile`:
+Expose the HTTP server on a hostname with automatic TLS. Add to your `Caddyfile`:
 
 ```caddy
 # Deployment-selected HTTPS hostname
@@ -217,7 +217,7 @@ docker compose -f services/caddy/compose.yml exec caddy caddy reload --config /e
 
 ## Register with an MCP client
 
-Add to the operator's client's `mcp_config.json`:
+Add to your client's `mcp_config.json`:
 
 ```json
 {

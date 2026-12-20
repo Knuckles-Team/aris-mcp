@@ -1,18 +1,23 @@
-# aris-mcp
+# ARIS
 
-Software AG **ARIS** REST API + **MCP Server and Agent** for the scion-sdk
-ecosystem — process / enterprise-architecture (EPC) model inventory, per-model
-objects and connections, and attribute read/write exposed as typed, deterministic
-tools an agent can call.
+Connects ARIS to list EPC process models, read model objects and connections, and import or export models as AML.
 
-!!! info "Official documentation"
-    This site is the canonical reference for `aris-mcp`, maintained alongside
-    every release.
+**Ask your agent**
 
-[![PyPI](https://img.shields.io/pypi/v/aris-mcp)](https://pypi.org/project/aris-mcp/)
-![MCP Server](https://badge.mcpx.dev?type=server 'MCP Server')
-[![License](https://img.shields.io/pypi/l/aris-mcp)](https://github.com/Knuckles-Team/aris-mcp/blob/main/LICENSE)
-[![GitHub](https://img.shields.io/badge/source-GitHub-181717?logo=github)](https://github.com/Knuckles-Team/aris-mcp)
+- Which process models are available in ARIS?
+- What objects and connections does this model contain?
+- Which attributes are set on this model?
+
+**Use it through Arbora.** Connect your assistant once with `arbora plugin install --harness <your harness>`,
+then ask in plain words, or look for its tools with `find(intent="ARIS tools")`. [How to use Arbora](/use/).
+
+**Install it on its own**
+
+```
+pip install aris-mcp
+```
+
+**What needs your approval.** Anything that changes data asks first, for example `aris_import_aml`, `aris_import_canonical_workflow`, `aris_ingest_model_export`, `aris_ingest_model_graph`.
 
 ## Overview
 
