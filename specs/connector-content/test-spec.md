@@ -16,7 +16,7 @@ Governing spec: [spec.md](spec.md).
 
 ## Row test entries
 
-- `CONN-ARIS-MCP-CONNECTOR-CONTENT-R008`: `tests/test_surface_aggregator.py::test_the_served_surface_is_byte_identical` (planned): the served surface reads byte-identical through the declaration module alone and through the aggregator's reachable modules.
+- `CONN-ARIS-MCP-CONNECTOR-CONTENT-R008`: `tests/test_surface_aggregator.py::test_the_served_surface_is_byte_identical`: the served surface reads byte-identical through the declaration module alone and through the aggregator's reachable modules.
 
 ## Failure modes
 
